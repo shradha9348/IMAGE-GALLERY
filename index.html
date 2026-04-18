@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Image Gallery</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>My Image Gallery</h1>
+      <div id="viewModeToggle">
+        <button class="btn btn-secondary" id="toggleViewBtn">
+          View Albums
+        </button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Gallery View -->
+      <div id="galleryView">
+        <div class="nav-tabs">
+          <div class="nav-tab active" data-tab="gallery">Gallery</div>
+          <div class="nav-tab" data-tab="add-image">Add Image</div>
+        </div>
+
+        <!-- Add Image Form -->
+        <div id="addImageForm" class="hidden">
+          <form id="imageForm">
+            <div class="form-group">
+              <label for="imageUrl">Image URL</label>
+              <input
+                type="url"
+                id="imageUrl"
+                placeholder="https://example.com/image.jpg"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="imageFile">Or select a file</label>
+              <input type="file" id="imageFile" accept="image/*" />
+            </div>
+
+            <div class="form-group">
+              <label for="albumSelect">Album</label>
+              <select id="albumSelect">
+                <option value="">No Album</option>
+                <option value="Favorites">Favorites</option>
+                <option value="Personal">Personal</option>
+                <!-- Dynamic albums will be added here -->
+              </select>
+            </div>
+
+            <button type="submit" class="btn">Add Image</button>
+          </form>
+        </div>
+
+        <!-- Images Grid -->
+        <div id="imagesContainer" class="images-grid">
+          <!-- Images will be dynamically inserted here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyGallery" class="hidden text-center">
+          <h2>No images yet</h2>
+          <p>Add your first image using the "Add Image" tab.</p>
+        </div>
+      </div>
+
+      <!-- Albums View -->
+      <div id="albumsView" class="hidden">
+        <div class="album-header">
+          <h2>Albums</h2>
+          <button class="btn" id="createAlbumBtn">Create Album</button>
+        </div>
+
+        <div id="albumsContainer" class="albums-grid">
+          <!-- Album cards will be dynamically inserted here -->
+        </div>
+      </div>
+
+      <!-- Album Detail View -->
+      <div id="albumDetailView" class="hidden">
+        <div class="album-header">
+          <button class="btn btn-secondary" id="backToAlbumsBtn">
+            ← Back to Albums
+          </button>
+          <h2 id="albumDetailTitle">Album Name</h2>
+          <div></div>
+          <!-- Spacer for flex alignment -->
+        </div>
+
+        <div id="albumImagesContainer" class="images-grid">
+          <!-- Album images will be dynamically inserted here -->
+        </div>
+
+        <!-- Empty Album State -->
+        <div id="emptyAlbum" class="hidden text-center">
+          <h2>This album is empty</h2>
+          <p>Add images to this album from the gallery.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Album Modal -->
+    <div id="createAlbumModal" class="hidden">
+      <div class="modal-overlay">
+        <div class="modal">
+          <h2>Create New Album</h2>
+          <form id="albumForm">
+            <div class="form-group">
+              <label for="albumName">Album Name</label>
+              <input type="text" id="albumName" required />
+            </div>
+            <div class="form-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="cancelAlbumBtn"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn">Create</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
